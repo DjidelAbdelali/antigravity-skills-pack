@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "fix/*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run repository verification
+        run: python scripts/verify.py
+
+  test-install-unix:
+    needs: verify
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test install.sh in temporary HOME
+        run: |
+          TMP_HOME="$(mktemp -d)"
+          HOME="$TMP_HOME" bash ./install.sh --target both --skills unslop --dry-run
+          test ! -d "$TMP_HOME/.gemini/config/skills/unslop"
+          HOME="$TMP_HOME" bash ./install.sh --target both --skills all
+          test -f "$TMP_HOME/.gemini/config/skills/unslop/SKILL.md"
+          test -f "$TMP_HOME/.claude/skills/reverse-api-engineer/SKILL.md"
+          HOME="$TMP_HOME" bash ./install.sh --target antigravity --skills unslop | grep -q "SKIP"
+          HOME="$TMP_HOME" bash ./install.sh --target antigravity --skills unslop --force
+          ls -d "$TMP_HOME/.gemini/config/skills/unslop.bak."*
+
+  test-install-windows:
+    needs: verify
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test install.ps1 in temporary HOME
+        shell: pwsh
+        run: |
+          $tmpHome = Join-Path $env:RUNNER_TEMP ("home_" + [guid]::NewGuid().ToString("N"))
+          New-Item -ItemType Directory -Path $tmpHome -Force | Out-Null
+          $env:HOME = $tmpHome
+          & .\install.ps1 -Target both -Skills unslop -DryRun
+          if (Test-Path "$tmpHome\.gemini\config\skills\unslop") { throw "DryRun wrote files!" }
+          & .\install.ps1 -Target both -Skills all
+          if (-not (Test-Path "$tmpHome\.gemini\config\skills\unslop\SKILL.md")) { throw "Missing Antigravity skill" }
+          if (-not (Test-Path "$tmpHome\.claude\skills\reverse-api-engineer\SKILL.md")) { throw "Missing Claude skill" }
+          & .\install.ps1 -Target antigravity -Skills unslop -Force
+          if (-not (Get-ChildItem "$tmpHome\.gemini\config\skills\unslop.bak.*")) { throw "Missing backup on -Force" }

@@ -1,8 +1,0 @@
-{
-  "name": "reel",
-  "private": true,
-  "type": "module",
-  "devDependencies": {
-    "playwright": "latest"
-  }
-}

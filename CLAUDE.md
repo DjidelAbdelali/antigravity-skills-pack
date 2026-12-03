@@ -3,5 +3,4 @@
 Claude Code guide for `antigravity-skills-pack`.
 
 - Read `AGENTS.md` for repository rules and structure.
-- Install all skills into `~/.claude/skills/` with `.\scripts\install.ps1` (Windows) or `./scripts/install.sh` (macOS/Linux).
-- Each skill lives in `skills/<name>/SKILL.md`.
+- Install skills into `~/.claude/skills/` using `.\install.ps1 -Target claude` (Windows) or `./install.sh --target claude` (macOS/Linux).

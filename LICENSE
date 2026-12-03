@@ -2,6 +2,16 @@ MIT License
 
 Copyright (c) 2026 DjidelAbdelali
 
+This MIT License applies ONLY to the original repository scaffolding,
+documentation, installer scripts, and verification/CI files authored in this
+repository (`README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`,
+`CONTRIBUTING.md`, `SECURITY.md`, `docs/*`, `scripts/verify.py`, `install.ps1`,
+`install.sh`, and `.github/workflows/*`).
+
+Third-party skills bundled under `skills/` are NOT covered by this MIT
+License; each remains under its own upstream license and copyright as detailed
+in `THIRD_PARTY_NOTICES.md` and each skill's own `LICENSE` file.
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
