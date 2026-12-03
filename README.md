@@ -58,23 +58,36 @@ chmod +x install.sh && ./install.sh
 
 ```text
 antigravity-skills-pack/
-├── README.md
-├── install.ps1                    # Windows PowerShell installer
-├── install.sh                     # macOS / Linux installer
-└── skills/
-    ├── all-antigravity-skills/    # Master index of all installed skills
-    ├── content-creator-repurposer/
-    ├── crm-release/               # 36 full-stack engineering sub-skills
-    ├── cuts-pack/                 # 20+ vertical motion-graphics effects
-    ├── freelance-client-ops/
-    ├── marketing-campaign-builder/
-    ├── omniroute/                 # 46 AI gateway & routing sub-skills
-    ├── reel-editor/               # Talking-head Reels, TikTok & Shorts
-    ├── reverse-api-engineer/      # Private HTTP API reverse-engineering
-    ├── sales-copy-and-outreach/
-    ├── unslop/                    # UI polish & redesign (+ agent config)
-    ├── video-editor-reels/
-    └── youtube-editor/            # Long-form 1920x1080 YouTube pipeline
+├── AGENTS.md                      # Universal agent instructions
+├── CLAUDE.md                      # Claude Code instructions
+├── GEMINI.md                      # Antigravity / Gemini CLI instructions
+├── CONTRIBUTING.md                # Contribution guidelines
+├── LICENSE                        # MIT License
+├── README.md                      # Overview, quick install & catalog
+├── SECURITY.md                    # Zero-secrets policy
+├── THIRD_PARTY_NOTICES.md         # Open-source attributions
+├── docs/
+│   ├── ARCHITECTURE.md            # Detailed repo architecture
+│   └── SKILLS.md                  # Skill format & usage guide
+├── scripts/
+│   ├── install.ps1                # Windows PowerShell installer
+│   └── install.sh                 # macOS / Linux installer
+├── skills/
+│   ├── all-antigravity-skills/    # Master index of all installed skills
+│   ├── content-creator-repurposer/
+│   ├── crm-release/               # 36 full-stack engineering sub-skills
+│   ├── cuts-pack/                 # 20+ vertical motion-graphics effects
+│   ├── freelance-client-ops/
+│   ├── marketing-campaign-builder/
+│   ├── omniroute/                 # 46 AI gateway & routing sub-skills
+│   ├── reel-editor/               # Talking-head Reels, TikTok & Shorts
+│   ├── reverse-api-engineer/      # Private HTTP API reverse-engineering
+│   ├── sales-copy-and-outreach/
+│   ├── unslop/                    # UI polish & redesign (+ agent config)
+│   ├── video-editor-reels/
+│   └── youtube-editor/            # Long-form 1920x1080 YouTube pipeline
+├── install.ps1                    # Root Windows installer
+└── install.sh                     # Root macOS / Linux installer
 ```
 
 ---
