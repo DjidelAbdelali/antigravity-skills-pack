@@ -83,10 +83,12 @@ foreach ($destRoot in $Dests) {
         Write-Host "SKIP (already exists, use -Force to overwrite with backup): $dst"
         continue
       }
-      $bak = Join-Path $destRoot "$s.bak.$Timestamp"
+      $bakDir = Join-Path (Split-Path -Parent $destRoot) "skills-backups"
+      $bak = Join-Path $bakDir "$s.bak.$Timestamp"
       if ($DryRun) {
         Write-Host "[DRY-RUN] Backup $dst -> $bak"
       } else {
+        New-Item -ItemType Directory -Path $bakDir -Force | Out-Null
         Move-Item -Path $dst -Destination $bak -Force
         Write-Host "Backup created: $bak"
       }

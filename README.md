@@ -72,8 +72,8 @@ chmod +x install.sh
 
 | Skill | License | Prerequisites | Security / Access Notes |
 | :--- | :--- | :--- | :--- |
-| **`reverse-api-engineer`** | MIT (`kalil0321`) | Python `>=3.11`, `rae` CLI, Playwright / Chromium | **Browser & Session Warning:** Captures real browser network traffic (HAR) and may access cookies, tokens, and authenticated user sessions. Only run on trusted sites and never commit captured outputs. |
-| **`unslop`** | CC-BY-4.0 (Damir Sokolovsky) | Node.js (for `scripts/snapshot.mjs` and `scripts/story.mjs`) | Reads/renders local UI code and screenshots; no external network auth required. |
+| **`reverse-api-engineer`** | MIT (`kalil0321`) | Python `>=3.11`, `rae` CLI, Playwright / Chromium, network access | **Browser & Session Warning:** Captures real browser network traffic (HAR) and may access cookies, tokens, and authenticated user sessions. Only run on trusted sites and never commit captured outputs. |
+| **`unslop`** | CC-BY-4.0 (Damir Sokolovsky) | Node.js (`snapshot.mjs`, `story.mjs`), Playwright / Chromium, `ffmpeg` (optional for video/capture), network access (optional for external assets) | Reads/renders local UI code and screenshots; no external account auth required. |
 
 ---
 

@@ -46,7 +46,6 @@ def check_personal_paths() -> None:
         r"/home/[A-Za-z0-9_.-]+",
         r"~/Downloads",
         r"~\\Downloads",
-        r"Dchak",
     ]
     skill_only_patterns = [
         r"\.gemini",

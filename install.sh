@@ -97,10 +97,12 @@ for dest_root in "${DESTS[@]}"; do
         echo "SKIP (already exists, use --force to overwrite with backup): $dst"
         continue
       fi
-      bak="$dest_root/$s.bak.$TS"
+      bak_dir="$(dirname "$dest_root")/skills-backups"
+      bak="$bak_dir/$s.bak.$TS"
       if [[ $DRY_RUN -eq 1 ]]; then
         echo "[DRY-RUN] Backup $dst -> $bak"
       else
+        mkdir -p "$bak_dir"
         mv "$dst" "$bak"
         echo "Backup created: $bak"
       fi
