@@ -1,16 +1,16 @@
 <div align="center">
 
-# Antigravity Skills Pack
+# Antigravity Skills & Agents Pack
 
-**2 license-verified skills · 2 upstream packs linked · Antigravity & Claude Code ready.**
+**13 skill packs · 82 sub-skills · 95 total skills · Antigravity & Claude Code ready.**
 
 [![Antigravity](https://img.shields.io/badge/Antigravity-Ready-e5ac82?style=for-the-badge&labelColor=20211c)](https://github.com/DjidelAbdelali/antigravity-skills-pack)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-Compatible-e5ac82?style=for-the-badge&labelColor=20211c)](https://github.com/DjidelAbdelali/antigravity-skills-pack)
-[![Bundled Skills](https://img.shields.io/badge/Bundled_Skills-2-e5ac82?style=for-the-badge&labelColor=20211c)](#skills-catalog)
-[![Upstream Packs](https://img.shields.io/badge/Upstream_Packs-2-e5ac82?style=for-the-badge&labelColor=20211c)](#upstream-packs)
+[![Total Skills](https://img.shields.io/badge/Total_Skills-95-e5ac82?style=for-the-badge&labelColor=20211c)](#skills-catalog)
+[![Safe Installer](https://img.shields.io/badge/Installer-DryRun_%2B_Backup-e5ac82?style=for-the-badge&labelColor=20211c)](#quick-install)
 [![License](https://img.shields.io/badge/Scaffolding-MIT-e5ac82?style=for-the-badge&labelColor=20211c)](LICENSE)
 
-*Clean, portable skill pack with safe cross-platform installers (`--dry-run`, target selection, and automatic `.bak` backups before overwriting).*
+*Complete skill & agent pack with safe cross-platform installers (`--dry-run`, target selection, and automatic `.bak` backups outside `skills/` before overwriting).*
 
 </div>
 
@@ -22,10 +22,10 @@
 
 <table>
   <tr>
-    <td align="center" width="25%"><b>2</b><br/><sub>verified bundled skills</sub></td>
-    <td align="center" width="25%"><b>2</b><br/><sub>upstream packs linked</sub></td>
+    <td align="center" width="25%"><b>13</b><br/><sub>top-level skill packs</sub></td>
+    <td align="center" width="25%"><b>82</b><br/><sub>pack sub-skills</sub></td>
+    <td align="center" width="25%"><b>95</b><br/><sub>total skills</sub></td>
     <td align="center" width="25%"><b>2</b><br/><sub>targets (Antigravity &amp; Claude Code)</sub></td>
-    <td align="center" width="25%"><b>3</b><br/><sub>OS tested in CI (Linux / macOS / Windows)</sub></td>
   </tr>
 </table>
 
@@ -35,7 +35,7 @@
 
 ## Quick Install
 
-> **Safe by default.** Existing skills are **never overwritten** unless you pass `--force` (`-Force` in PowerShell), which creates a timestamped `.bak.*` backup first.
+> **Safe by default.** Existing skills are **never overwritten** unless you pass `--force` (`-Force` in PowerShell), which creates a timestamped backup in `skills-backups/` first.
 
 ### Windows (PowerShell)
 ```powershell
@@ -54,37 +54,35 @@ chmod +x install.sh
 ./install.sh --target both --skills all
 ```
 
-<details>
-<summary><strong>Installer options (`--target`, `--skills`, `--dry-run`, `--force`)</strong></summary>
-
-- `--target` / `-Target`: `antigravity`, `claude`, or `both`
-- `--skills` / `-Skills`: `all` or a comma-separated list (`reverse-api-engineer,unslop`)
-- `--dry-run` / `-DryRun`: preview every action without modifying files
-- `--force` / `-Force`: back up any existing skill to `<skill>.bak.<timestamp>` and reinstall
-
-</details>
-
 ---
 
 <a id="skills-catalog"></a>
 
-## Bundled Skills & Prerequisites
+## Skills & Agents Catalog (`13` Packs · `95` Skills)
 
-| Skill | License | Prerequisites | Security / Access Notes |
-| :--- | :--- | :--- | :--- |
-| **`reverse-api-engineer`** | MIT (`kalil0321`) | Python `>=3.11`, `rae` CLI, Playwright / Chromium, network access | **Browser & Session Warning:** Captures real browser network traffic (HAR) and may access cookies, tokens, and authenticated user sessions. Only run on trusted sites and never commit captured outputs. |
-| **`unslop`** | CC-BY-4.0 (Damir Sokolovsky) | Node.js (`snapshot.mjs`, `story.mjs`), Playwright / Chromium, `ffmpeg` (optional for video/capture), network access (optional for external assets) | Reads/renders local UI code and screenshots; no external account auth required. |
+| Skill / Pack | Contents | Prerequisites & Notes |
+| :--- | :--- | :--- |
+| **`reverse-api-engineer`** | `SKILL.md`, `LICENSE` (MIT), `references/` | Python `>=3.11`, `rae` CLI, Playwright / Chromium, network access. **Browser & Session Warning:** Captures browser network traffic (HAR) and may access cookies/tokens/sessions. |
+| **`unslop`** | `SKILL.md`, `LICENSE` (CC-BY-4.0), `agents/openai.yaml`, `references/`, `scripts/` | Node.js, Playwright / Chromium, `ffmpeg` (optional), network access (optional). |
+| **`omniroute`** | `SKILL.md`, `LICENSE` (MIT) + **46 sub-skills** | OmniRoute CLI / server, Node / Bun. |
+| **`crm-release`** | `SKILL.md`, `LICENSE` (MIT) + **36 sub-skills** | Node.js / TypeScript / NestJS / Prisma depending on sub-skill. |
+| **`reel-editor`** | `SKILL.md`, `assets/`, `examples/`, `references/`, `scripts/` | Node.js, Playwright, `ffmpeg`, Python. |
+| **`youtube-editor`** | `SKILL.md`, `assets/`, `references/`, `scripts/` | Node.js, Playwright, `ffmpeg`, Python. |
+| **`cuts-pack`** | `SKILL.md` | Node.js, `puppeteer-core`, `ffmpeg`, `uv`. |
+| **`video-editor-reels`** | `SKILL.md` | `ffmpeg`, Python. |
+| **`content-creator-repurposer`** | `SKILL.md` | None. |
+| **`marketing-campaign-builder`** | `SKILL.md` | None. |
+| **`sales-copy-and-outreach`** | `SKILL.md` | None. |
+| **`freelance-client-ops`** | `SKILL.md` | None. |
+| **`all-antigravity-skills`** | `SKILL.md` | Master index of all 13 packs. |
 
----
+<details>
+<summary><strong>View all 82 sub-skills (`omniroute` + `crm-release`)</strong></summary>
 
-<a id="upstream-packs"></a>
+- **`omniroute` (46):** `cli-a2a`, `cli-backup-sync`, `cli-batches`, `cli-chat`, `cli-compression`, `cli-contexts`, `cli-cost-usage`, `cli-eval`, `cli-health`, `cli-keys`, `cli-mcp`, `cli-models`, `cli-plugins-skills`, `cli-policy-audit`, `cli-providers`, `cli-resilience`, `cli-routing`, `cli-serve`, `cli-setup`, `cli-skill-collector`, `cli-tunnel`, `config-codex-cli`, `omni-agents-a2a`, `omni-api-keys`, `omni-auth`, `omni-budget`, `omni-cache`, `omni-cli-tools`, `omni-combos-routing`, `omni-compression`, `omni-context-rtk`, `omni-db-backups`, `omni-github-skills`, `omni-inference`, `omni-mcp`, `omni-models`, `omni-providers`, `omni-proxies`, `omni-resilience`, `omni-settings`, `omni-sync-cloud`, `omni-tunnels`, `omni-usage-logs`, `omni-version-manager`, `omni-webhooks`, `ponytail`.
+- **`crm-release` (36):** `ai-elements`, `ai-sdk`, `better-accessibility`, `better-auth-best-practices`, `better-colors`, `better-interface`, `better-layout`, `better-typography`, `better-ui`, `better-writing`, `code-refactor-review`, `create-draft-pr`, `diffs`, `eve`, `ga`, `ga-pr`, `gh-stack`, `install-anti-slop`, `nestjs-best-practices`, `nestjs-trpc`, `no-use-effect`, `nuqs`, `pit-of-success`, `posthog-instrumentation`, `prepare-branch-context`, `prisma-database-setup`, `seo-audit`, `shadcn`, `skill-creator`, `turborepo`, `typescript-advanced-types`, `ux-flow-plan`, `vercel-composition-patterns`, `vercel-react-best-practices`, `web-design-guidelines`, `zero-tech-debt`.
 
-## Referenced Upstream Packs (Install from Source)
-
-To keep this repository small and avoid duplicating nested third-party repositories, install these MIT-licensed packs directly from their upstream sources:
-
-- **OmniRoute (`46` skills)** — https://github.com/cheaper-inference/OmniRoute (`MIT`, Diego Souza / Cheaper Inference)
-- **Comp AI CRM (`36` skills)** — https://github.com/trycompai/crm (`MIT`, Comp AI)
+</details>
 
 ---
 
@@ -93,29 +91,20 @@ To keep this repository small and avoid duplicating nested third-party repositor
 ```text
 antigravity-skills-pack/
 ├── .github/workflows/ci.yml       # Verification + Linux/macOS/Windows install tests
-├── AGENTS.md                      # Universal agent instructions
-├── CLAUDE.md                      # Claude Code instructions
-├── GEMINI.md                      # Antigravity / Gemini CLI instructions
-├── CONTRIBUTING.md                # Contribution guidelines
+├── AGENTS.md
+├── CLAUDE.md
+├── GEMINI.md
+├── CONTRIBUTING.md
 ├── LICENSE                        # MIT (repo scaffolding only; see THIRD_PARTY_NOTICES.md)
-├── README.md                      # Overview, prerequisites, security notes & install
-├── SECURITY.md                    # Zero-secrets policy
-├── THIRD_PARTY_NOTICES.md         # Attributions, URLs, licenses & modifications
+├── README.md
+├── SECURITY.md
+├── THIRD_PARTY_NOTICES.md
 ├── docs/
-│   ├── ARCHITECTURE.md            # Detailed architecture
-│   └── SKILLS.md                  # Skill format & verification rules
+│   ├── ARCHITECTURE.md
+│   └── SKILLS.md
 ├── scripts/
-│   └── verify.py                  # Automated repository verification script
-├── skills/
-│   ├── reverse-api-engineer/      # MIT (kalil0321)
-│   └── unslop/                    # CC-BY-4.0 (Damir Sokolovsky)
-├── install.ps1                    # Windows PowerShell installer
-└── install.sh                     # macOS / Linux installer
+│   └── verify.py
+├── skills/                        # All 13 skill packs (95 skills) + agent configs
+├── install.ps1
+└── install.sh
 ```
-
----
-
-## Licensing
-
-- The MIT License in [`LICENSE`](LICENSE) applies **only** to the original scaffolding, documentation, installers, and CI files in this repository.
-- Bundled third-party skills under `skills/` remain under their own licenses (`MIT` for `reverse-api-engineer`, `CC-BY-4.0` for `unslop`), detailed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
